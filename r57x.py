@@ -357,5 +357,6 @@ for j in jobs:
     if len(body)>max_body: r["body_truncated"]=True; body=body[:max_body]
     r["body_len"]=r.get("body_len",len(body)); r["body_b64"]=base64.b64encode(body).decode()
     res["results"].append(r)
+os.makedirs("results",exist_ok=True)
 open("results/"+batch+".json","w").write(json.dumps(res,ensure_ascii=False))
 print("DONE",batch,ip,len(jobs))
